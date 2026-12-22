@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from "react";
-import RestaurantCard from "./RestaurantCard";
+import RestaurantCard, { VegRestaurantCard } from "./RestaurantCard";
 import ShimmerCard from "./ShimmerCard";
 const RestaurantContainer = () => {
   const [listOfRestaurant, setListOfRestaurant] = useState([]);
   const [allListOfRestaurant, setAllListOfRestaurant] = useState([]);
   const shimmerCount = 8;
   const [searchText, setSearchText] = useState("");
+
+  const RestaurantCardVeg = VegRestaurantCard(RestaurantCard);
+  console.log("listOfRestaurant", allListOfRestaurant);
 
   useEffect(() => {
     fetchRestaurantdata();
@@ -127,8 +130,15 @@ const RestaurantContainer = () => {
                 <ShimmerCard key={index} />
               ))
             : listOfRestaurant.map((resItem) => {
-                return (
-                  <RestaurantCard resData={resItem} key={resItem.info.id} />
+                return resItem.info.veg ? (
+                  <RestaurantCardVeg resData={resItem} key={resItem.info.id} />
+                ) : (
+                  <div
+                    key={resItem.info.id}
+                    className="lg:w-[calc(33.333%-12px)] sm:w-[calc(50%-12px)] w-full relative"
+                  >
+                    <RestaurantCard resData={resItem} />
+                  </div>
                 );
               })}
         </div>

@@ -9,7 +9,7 @@ const RestaurantCard = (props) => {
     "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/";
 
   return (
-    <div className="res-card lg:w-[calc(33.333%-12px)] sm:w-[calc(50%-12px)] w-full bg-gray-200 rounded-xl p-3.75 overflow-hidden">
+    <div className="res-card bg-gray-200 rounded-xl p-3.75 overflow-hidden">
       <Link to={"/restaurant/" + props?.resData?.info?.id}>
         <div className="res-img-wrap">
           <div className="res-image relative pb-[66.66%]">
@@ -35,5 +35,19 @@ const RestaurantCard = (props) => {
       </Link>
     </div>
   );
+};
+
+// Higher Order Component
+export const VegRestaurantCard = (RestaurantCard) => {
+  return (props) => {
+    return (
+      <div className="lg:w-[calc(33.333%-12px)] sm:w-[calc(50%-12px)] w-full relative">
+        <span className="absolute top-0 left-0 px-1.5 py-0.75 bg-black text-amber-50 text-[12px] z-10 w-20 flex items-center">
+          Veg
+        </span>
+        <RestaurantCard {...props} />
+      </div>
+    );
+  };
 };
 export default RestaurantCard;
