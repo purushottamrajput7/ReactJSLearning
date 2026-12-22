@@ -1,9 +1,9 @@
 const Grocery = () => {
   return (
-    <section className="main">
-      <div className="container">
+    <section className="main py-15">
+      <div className="container max-w-6xl mx-auto">
         <div className="content">
-          <h1>Grocery</h1>
+          <h1 className="text-3xl mb-3">Grocery</h1>
           <p>
             Lorem Ipsum is simply dummy text of the printing and typesetting
             industry. Lorem Ipsum has been the industry's standard dummy text

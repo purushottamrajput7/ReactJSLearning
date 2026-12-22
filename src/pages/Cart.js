@@ -12,10 +12,10 @@ class Cart extends React.Component {
   render() {
     console.log("Parent Render Called");
     return (
-      <section className="main">
-        <div className="container">
+      <section className="main py-15">
+        <div className="container max-w-6xl mx-auto">
           <div className="content">
-            <h1>Cart</h1>
+            <h1 className="text-3xl mb-3">Cart</h1>
             <p>
               Lorem Ipsum is simply dummy text of the printing and typesetting
               industry. Lorem Ipsum has been the industry's standard dummy text

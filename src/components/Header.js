@@ -8,13 +8,13 @@ const Header = () => {
   const onlineStatus = useOnlineStatus();
 
   return (
-    <div className="header-wrapper">
-      <div className="container">
-        <div className="logo">
+    <div className="header-wrapper w-full relative bg-white shadow-md">
+      <div className="container flex justify-between max-w-6xl mx-auto p-3.75">
+        <div className="logo w-25 h-25">
           <img src={LOGO} alt="Logo" />
         </div>
-        <div className="menu">
-          <ul className="list">
+        <div className="menu flex items-center">
+          <ul className="list flex items-center gap-4">
             <li>{onlineStatus === true ? "Online ✅" : "Offline 🔴"}</li>
             <li className="item">
               <Link to="/home">Home</Link>
@@ -33,7 +33,7 @@ const Header = () => {
             </li>
             <li className="item">
               <button
-                className="btn login-btn"
+                className="btn login-btn text-red-700 font-bold cursor-pointer"
                 onClick={() => {
                   logingBtnText == "Login"
                     ? setLoginBtnText("Logout")

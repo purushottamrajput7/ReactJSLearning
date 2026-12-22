@@ -3,7 +3,7 @@ import RestaurantContainer from "./RestaurantContainer";
 
 const Main = () => {
   return (
-    <section className="main">
+    <section className="main py-15">
       <RestaurantContainer />
     </section>
   );

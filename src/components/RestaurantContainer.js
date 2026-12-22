@@ -28,10 +28,10 @@ const RestaurantContainer = () => {
   };
   return (
     <div className="restaurent-wrapper">
-      <div className="container">
-        <div className="search">
+      <div className="container max-w-6xl mx-auto">
+        <div className="search flex items-center mb-7.5">
           <input
-            className="search-input"
+            className="search-input p-2.5 border-2 rounded-md border-gray-400"
             type="text"
             id="search"
             placeholder={"Search any restaurant"}
@@ -59,7 +59,7 @@ const RestaurantContainer = () => {
             }}
           />
           <button
-            className="btn search-btn"
+            className="btn search-btn px-3 py-2.5 bg-green-300 border-green-300 border rounded-2xl w-25 ml-3 cursor-pointer hover:bg-red-400"
             onClick={() => {
               const searchecdList = allListOfRestaurant.filter((item) => {
                 if (
@@ -80,11 +80,13 @@ const RestaurantContainer = () => {
             Search
           </button>
         </div>
-        <h2 className="res-heading">Restaurant Lists</h2>
-        <div className="res-filter">
-          <ul className="filter-lists">
+        <h2 className="res-heading mb-7.5 text-[36px] font-bold leading-none">
+          Restaurant Lists
+        </h2>
+        <div className="res-filter mb-7.5">
+          <ul className="filter-lists flex items-center gap-4">
             <li
-              className="filter-item top-rated-btn"
+              className="filter-item top-rated-btn px-6 py-3 bg-amber-500 rounded-2xl font-bold text-[20px] leading-none cursor-pointer"
               onClick={() => {
                 setListOfRestaurant(allListOfRestaurant);
               }}
@@ -92,7 +94,7 @@ const RestaurantContainer = () => {
               All Restaurants
             </li>
             <li
-              className="filter-item top-rated-btn"
+              className="filter-item top-rated-btn px-6 py-3 bg-amber-600 rounded-2xl font-bold text-[20px] leading-none cursor-pointer"
               onClick={function () {
                 const topRatedList = allListOfRestaurant.filter((item) => {
                   if (item.info.avgRating >= 4.5) {
@@ -105,7 +107,7 @@ const RestaurantContainer = () => {
               Top Rated Restaurants
             </li>
             <li
-              className="filter-item top-rated-btn"
+              className="filter-item top-rated-btn px-6 py-3 bg-amber-700 rounded-2xl font-bold text-[20px] leading-none cursor-pointer"
               onClick={function () {
                 const leastRatedList = allListOfRestaurant.filter((item) => {
                   if (item.info.avgRating < 4.5) {
@@ -119,7 +121,7 @@ const RestaurantContainer = () => {
             </li>
           </ul>
         </div>
-        <div className="res-lists">
+        <div className="res-lists flex flex-wrap justify-normal gap-4.5">
           {allListOfRestaurant.length === 0
             ? Array.from({ length: shimmerCount }).map((_, index) => (
                 <ShimmerCard key={index} />
