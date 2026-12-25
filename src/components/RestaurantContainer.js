@@ -8,7 +8,6 @@ const RestaurantContainer = () => {
   const [searchText, setSearchText] = useState("");
 
   const RestaurantCardVeg = VegRestaurantCard(RestaurantCard);
-  console.log("listOfRestaurant", allListOfRestaurant);
 
   useEffect(() => {
     fetchRestaurantdata();

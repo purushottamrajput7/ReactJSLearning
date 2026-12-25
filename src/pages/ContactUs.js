@@ -1,4 +1,9 @@
+import react from "react";
+import { useContext } from "react";
+import { UserContext } from "../utils/GlobalContexts";
+
 const ContactUs = () => {
+  const user = useContext(UserContext);
   return (
     <section className="main py-15">
       <div className="container max-w-6xl mx-auto">
@@ -16,6 +21,9 @@ const ContactUs = () => {
             desktop publishing software like Aldus PageMaker and Microsoft Word
             including versions of Lorem Ipsum.
           </p>
+          <address>
+            <span>UsreName: </span> <strong>{user.loggedInUserName}</strong>
+          </address>
         </div>
       </div>
     </section>

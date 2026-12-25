@@ -1,11 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { LOGO } from "../../constants/localization";
 import { Link } from "react-router";
 import useOnlineStatus from "../utils/useOnlineStatus";
+import { UserContext } from "../utils/GlobalContexts";
 
 const Header = () => {
   const [logingBtnText, setLoginBtnText] = useState("Login");
   const onlineStatus = useOnlineStatus();
+  const user = useContext(UserContext);
 
   return (
     <div className="header-wrapper w-full relative bg-white shadow-md">
@@ -43,6 +45,13 @@ const Header = () => {
                 {logingBtnText}
               </button>
             </li>
+            {logingBtnText !== "Login" && (
+              <li className="item">
+                <span className="font-bold text-green-500">
+                  {user.loggedInUserName}
+                </span>
+              </li>
+            )}
           </ul>
         </div>
       </div>

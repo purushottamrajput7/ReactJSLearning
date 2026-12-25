@@ -1,3 +1,4 @@
+import React from "react";
 import User from "../components/class-based-comp/User";
 
 const AboutUs = () => {
